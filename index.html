@@ -287,6 +287,8 @@
   .pcard b{display:block;font-size:13px;font-weight:700}
   .pcard small{color:#66757F;font-size:11px}
   .print-head{display:none}
+  .print-head .ph-txt b{display:block}
+  .print-head .ph-txt small{display:block}
   .print-head .ph-logo{display:inline-block;width:15mm;height:15mm;vertical-align:middle;margin-inline-end:3mm;background:#fff var(--logo) center/contain no-repeat}
   @media print{
     @page{size:A4;margin:14mm}
@@ -305,6 +307,8 @@
     .print-head .ph-txt b{display:block;font-size:13px}
     .print-head .ph-txt small{color:#5A6E70;font-size:10.5px}
     body:has(#modalBg.show) main{display:none!important}
+    .print-sheet-head{display:none!important}
+    body:has(#modalBg.show) .print-sheet-head{display:flex!important;align-items:center;justify-content:center;gap:6px;text-align:right;margin-bottom:10px;border-bottom:2px solid #0B5C53;padding-bottom:8px}
     .print-head b{display:block;font-size:14px}
     .print-head small{color:#5A6E70;font-size:10.5px}
   }
@@ -430,7 +434,13 @@
   </nav>
 </div>
 
-<div class="modal-bg" id="modalBg"><div class="sheet" id="sheet"></div></div>
+<div class="modal-bg" id="modalBg">
+  <div class="print-head print-sheet-head">
+    <span class="ph-logo"></span>
+    <span class="ph-txt"><b>مدرسة عرب الرمل الحديثة للتعليم الأساسي</b><small>مصروفات الدروس والحضور</small></span>
+  </div>
+  <div class="sheet" id="sheet"></div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script type="module" src="./app.js"></script>
