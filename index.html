@@ -205,25 +205,25 @@
   .note{font-size:11.5px;color:var(--faint);text-align:center;margin-top:14px;line-height:1.7}
   .err{background:var(--bad-soft);color:var(--bad);border-radius:12px;padding:11px 13px;font-size:12.5px;margin-bottom:12px}
   .toast{
-    position:fixed;bottom:calc(98px + env(safe-area-inset-bottom));left:50%;
-    transform:translateX(-50%) translateY(16px);background:#0C1B1A;color:#fff;
+    position:fixed;bottom:calc(98px + env(safe-area-inset-bottom));left:0;right:0;margin:0 auto;
+    width:max-content;transform:translateY(16px);background:#0C1B1A;color:#fff;
     padding:11px 18px;border-radius:14px;font-size:13px;opacity:0;transition:.2s;
     z-index:60;pointer-events:none;max-width:88vw;text-align:center;box-shadow:0 16px 32px -14px rgba(0,0,0,.7);
   }
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast.show{opacity:1;transform:translateY(0)}
   .spin{width:17px;height:17px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;animation:sp .7s linear infinite;vertical-align:-3px}
   @keyframes sp{to{transform:rotate(360deg)}}
   .hidden{display:none!important}
 
   /* ---------- fab + nav ---------- */
   .fab{
-    position:fixed;bottom:calc(90px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+    position:fixed;bottom:calc(90px + env(safe-area-inset-bottom));left:0;right:0;margin:0 auto;width:max-content;
     background:linear-gradient(180deg,var(--brand-2),var(--brand));color:#fff;border:0;border-radius:999px;
     padding:13px 22px;font-weight:700;font-size:14.5px;z-index:30;
     box-shadow:0 14px 28px -12px rgba(11,92,83,.9);
   }
   .nav{
-    position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;
+    position:fixed;bottom:0;left:0;right:0;margin:0 auto;max-width:560px;
     background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);
     display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:40;
     box-shadow:0 -8px 24px -18px rgba(6,20,22,.8);
