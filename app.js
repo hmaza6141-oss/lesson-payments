@@ -441,7 +441,8 @@ function renderSettings(){
   box.innerHTML = cls.map(c=>{
     const n = state.students.filter(s=>(s.class||"")===c).length;
     return '<div class="row"><div class="who"><b>'+esc(c)+'</b><small>'+n+' طالب</small></div>'+
-      '<button class="btn mini ghost" data-act="rename-class" data-cls="'+esc(c)+'">تعديل</button></div>';
+      '<button class="btn mini ghost" data-act="rename-class" data-cls="'+esc(c)+'">تعديل</button>'+
+      '<button class="btn mini ghost" style="color:var(--bad)" data-act="del-class" data-cls="'+esc(c)+'">حذف</button></div>';
   }).join("");
 }
 
@@ -540,6 +541,7 @@ document.addEventListener("click", async (ev)=>{
   if(act==="export-pay") exportPaymentsCsv();
   if(act==="export-att") exportAttendanceCsv();
   if(act==="rename-class") renameClass(btn.dataset.cls);
+  if(act==="del-class") deleteClass(btn.dataset.cls);
 });
 
 /* ---------------- student sheet ---------------- */
@@ -607,6 +609,20 @@ async function renameClass(oldName){
     await b.commit();
     toast("تم تعديل الصف");
   }catch(e){ toast("فشل التعديل: "+e.code); }
+}
+
+async function deleteClass(name){
+  const n = state.students.filter(s=>(s.class||"")===name).length;
+  if(n){ toast("الصف فيه "+n+" طالب. انقلهم لصف تاني الأول"); return; }
+  if(!confirm("حذف الصف «"+name+"»؟")) return;
+  try{
+    const cls = allClasses().filter(c=>c!==name);
+    await setDoc(doc(db,"settings","app"), {classes: cls}, {merge:true});
+    if(state.classFilter===name) state.classFilter="";
+    if(state.attClassFilter===name) state.attClassFilter="";
+    toast("تم حذف الصف");
+    renderAll();
+  }catch(e){ toast("فشل الحذف: "+e.code); }
 }
 
 /* ---------------- csv export ---------------- */
